@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    .pricing-card {
+      max-width: 350px;
+      margin: 20px auto;
+      background-color: #fff;
+      box-shadow: 0 0 10px #ccc;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      transition: transform 0.2s;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .pricing-card .title {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .pricing-card .price {
+      font-size: 20px;
+      color: green;
+      margin-bottom: 15px;
+    }
+
+    .pricing-card .features {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 15px;
+    }
+
+    .pricing-card .features li {
+      padding: 8px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .pricing-card .btn {
+      background: blue;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+      font-size: 16px;
+      transition: background 0.2s;
+    }
+
+    .pricing-card .btn:hover {
+      background: darkblue;
+    }
+
+    @media (max-width: 400px) {
+      .pricing-card {
+        width: 90%;
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div id="cards-container"></div>
+
+<script>
+  // Reusable Card function
+  function createCard({ title, price, features }) {
+    const card = document.createElement('div');
+    card.className = 'pricing-card';
+
+    const cardTitle = document.createElement('h2');
+    cardTitle.className = 'title';
+    cardTitle.textContent = title;
+    card.appendChild(cardTitle);
+
+    const cardPrice = document.createElement('p');
+    cardPrice.className = 'price';
+    cardPrice.textContent = price;
+    card.appendChild(cardPrice);
+
+    const ul = document.createElement('ul');
+    ul.className = 'features';
+    features.forEach(f => {
+      const li = document.createElement('li');
+      li.textContent = f;
+      ul.appendChild(li);
+    });
+    card.appendChild(ul);
+
+    const button = document.createElement('button');
+    button.className = 'btn';
+    button.textContent = 'Start Trial';
+    card.appendChild(button);
+
+    return card;
+  }
+
+  // Example usage
+  const cardsContainer = document.getElementById('cards-container');
+
+  const plans = [
+    {
+      title: 'Basic Plan',
+      price: '$9.99 /month',
+      features: ['1 GB Storage', 'Basic Support', 'All Core Features']
+    },
+    {
+      title: 'Pro Plan',
+      price: '$19.99 /month',
+      features: ['10 GB Storage', 'Priority Support', 'All Core Features']
+    }
+  ];
+
+  plans.forEach(plan => {
+    cardsContainer.appendChild(createCard(plan));
+  });
+</script>
+
+</body>
+</html>
